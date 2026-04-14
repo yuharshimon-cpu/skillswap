@@ -1,0 +1,47 @@
+<script>
+
+window.onload = function(){
+let data = JSON.parse(localStorage.getItem("profile"));
+if(data){
+name.innerText = data.name;
+email.innerText = data.email;
+bio.innerText = data.bio;
+availability.innerText = data.availability;
+offer.innerHTML = data.offer.map(s=>`<li>${s}</li>`).join("");
+learn.innerHTML = data.learn.map(s=>`<li>${s}</li>`).join("");
+if(data.image) profilePic.src = data.image;
+}
+}
+
+function saveProfile(){
+
+let reader = new FileReader();
+let file = document.getElementById("editImage").files[0];
+
+if(file){
+reader.onload = function(){
+store(reader.result);
+}
+reader.readAsDataURL(file);
+}else{
+store();
+}
+}
+
+function store(img){
+
+let data = {
+name: editName.value,
+email: editEmail.value,
+bio: editBio.value,
+offer: editOffer.value.split(","),
+learn: editLearn.value.split(","),
+availability: editAvailability.value,
+image: img || profilePic.src
+};
+
+localStorage.setItem("profile", JSON.stringify(data));
+location.reload();
+}
+
+</script>
