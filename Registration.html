@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap Register</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#4A6CF7,#7B92FF);
+}
+
+/* Registration Card */
+
+.container{
+background:white;
+padding:40px;
+border-radius:10px;
+width:350px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.container h2{
+text-align:center;
+margin-bottom:25px;
+color:#4A6CF7;
+}
+
+/* Inputs */
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:14px;
+}
+
+input:focus{
+outline:none;
+border-color:#4A6CF7;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:#4A6CF7;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3c55d6;
+}
+
+/* Login link */
+
+.login{
+text-align:center;
+margin-top:15px;
+font-size:14px;
+}
+
+.login a{
+color:#4A6CF7;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Create Account</h2>
+
+<form>
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="password" placeholder="Password" required>
+
+<input type="password" placeholder="Confirm Password" required>
+
+<button type="submit">Register</button>
+
+</form>
+
+<div class="login">
+Already have an account? <a href="login.html">Login</a>
+</div>
+
+</div>
+
+</body>
+
+</html>
