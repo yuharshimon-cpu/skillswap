@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Request Session</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+<div class="logo">SkillSwap</div>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h2>Book Session</h2>
+
+<select id="skill">
+<option>Graphic Design</option>
+<option>Web Development</option>
+<option>Spanish Language</option>
+</select>
+
+<input type="date" id="date">
+<input type="time" id="time">
+<textarea id="msg" placeholder="Write a message"></textarea>
+
+<button onclick="save()">Send Request</button>
+
+<p id="done"></p>
+
+</div>
+</div>
+
+<script>
+function save(){
+let r = JSON.parse(localStorage.getItem("requests")) || [];
+
+r.push({
+skill: skill.value,
+date: date.value,
+time: time.value
+});
+
+localStorage.setItem("requests", JSON.stringify(r));
+done.innerHTML = "Request Sent Successfully ✅";
+}
+</script>
+
+</body>
+</html>
