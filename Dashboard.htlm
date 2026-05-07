@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+<div class="logo">SkillSwap</div>
+<nav>
+<a href="profile.html">Profile</a>
+<a href="browse.html">Browse</a>
+</nav>
+</header>
+
+<div class="container">
+
+<h2>Dashboard</h2>
+
+<div class="card">
+<h3>Your Requests</h3>
+<ul id="requestList"></ul>
+</div>
+
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("requests")) || [];
+document.getElementById("requestList").innerHTML =
+data.length ? data.map(r=>`<li>${r.skill} - ${r.date}</li>`).join("")
+: "<li>No requests yet</li>";
+</script>
+
+</body>
+</html>
